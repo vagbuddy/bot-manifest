@@ -13,7 +13,7 @@ Living rules formatted as `.mdc` with YAML frontmatter. The markdown body repres
 - `00-user-locale.mdc` — User-facing locale resolution; identifiers stay English.
 - `01-dependencies-and-established-patterns.mdc` — Existing abstractions, manifests, codebase inspection, documentation.
 - `02-code-simplicity.mdc` — Subtraction over accretion, domain invariants, SLAP, mechanical sympathy.
-- `05-git-remotes.mdc` — Push only on explicit turn instruction; staging scope.
+- `05-git-remotes.mdc` — Push only on explicit turn instruction; staging scope; no attribution trailers (use `git notes --ref=agents`).
 - `10-versioning-and-releases.mdc` — SemVer release tags without `v` prefix (except Go).
 - `15-code-documentation.mdc` — Documentation integrity and preservation.
 - `20-*-conventions.mdc` — Go, Python, React/TypeScript standards.

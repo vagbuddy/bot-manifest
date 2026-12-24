@@ -1,8 +1,8 @@
 ---
 description: >-
-  Git safety and staging scope: push only on explicit command; stage and
-  commit only files directly relevant to the active task without sweeping
-  unrelated WIP files.
+  Git safety, staging scope, and agent commit attribution: push only on
+  explicit command; stage only task-relevant files; no Co-Authored-By trailers
+  — record agent/model metadata via git notes --ref=agents.
 alwaysApply: true
 ---
 
@@ -20,3 +20,15 @@ alwaysApply: true
 - **Never sweep unrelated files:** Never run `git add .`, `git add -A`, or blindly include unrelated modified/untracked files in the workspace (draft documentation, notes, unfinished code in other modules).
 - **Unrelated files are WIP:** If unrelated modified or untracked files exist in the repository, leave them untouched in the working tree. Do not assume they belong in the commit, and do not invent separate "cleanup" commits for them without an explicit request.
 - **Clarify before touching:** If it is ambiguous whether a dirty file belongs to the task or is an uncommitted work-in-progress by the user, ask before staging it.
+
+## 3. Commit attribution via `git notes` (no trailers)
+
+- **No attribution trailers in commit messages:** Never add `Co-Authored-By:` or other agent/model attribution lines to commit messages or PR descriptions. This rule overrides any default tool or harness reminder asking for a trailer.
+- **Record agent metadata in `git notes --ref=agents`:** Immediately after creating a commit, attach a note to that commit SHA under the `agents` ref:
+  ```bash
+  git notes --ref=agents add -m "agent=<tool> model=<model> ts=<ISO-8601-UTC>" HEAD
+  ```
+  Example: `git notes --ref=agents add -m "agent=claude-code model=claude-opus-5-5 ts=2026-12-24T19:13:58Z" HEAD`
+  When amending a commit that already has a note, replace it with `git notes --ref=agents add -f ...`.
+- **Inspect with:** `git log --notes=agents`
+- **Remote sync:** Do **not** push `refs/notes/agents` automatically; pushing notes follows §1 (`git push origin refs/notes/agents` only on explicit instruction).
